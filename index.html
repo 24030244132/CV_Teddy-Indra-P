@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Teddy Indra Prasetya | Mahasiswa Biologi</title>
+    <meta name="description" content="Curriculum Vitae dan Portfolio Teddy Indra Prasetya, Mahasiswa Biologi Universitas Negeri Surabaya.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #0F766E;
+            --secondary-color: #CCFBF1;
+            --accent-color: #F59E0B;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --bg-body: #F3F4F6;
+            --bg-white: #FFFFFF;
+            --transition-speed: 0.6s;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary-color); letter-spacing: -0.5px; }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; color: var(--text-dark); transition: color 0.3s ease; position: relative; }
+        .nav-links a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0;
+            background-color: var(--primary-color); transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #115E59 100%);
+            color: white; padding: 120px 0; position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; width: 400px; height: 400px;
+            background: rgba(255,255,255,0.05); border-radius: 50%;
+            top: -100px; right: -100px;
+        }
+
+        .hero-content { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .hero-text { flex: 1; }
+        .hero-subtitle {
+            font-size: 1.2rem; font-weight: 500; color: var(--secondary-color);
+            margin-bottom: 10px; display: inline-block; background: rgba(255,255,255,0.1);
+            padding: 5px 15px; border-radius: 50px;
+        }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 15px; line-height: 1.2; }
+        
+        .hero-image { flex: 0 0 350px; display: flex; justify-content: center; }
+        .hero-image img {
+            width: 320px; height: 320px; border-radius: 50%; object-fit: cover;
+            border: 8px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-cta {
+            display: inline-block; margin-top: 30px; padding: 12px 30px;
+            background-color: var(--bg-white); color: var(--primary-color);
+            font-weight: 600; border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 15px rgba(0,0,0,0.2); }
+
+        /* --- ANIMATION CLASSES --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all var(--transition-speed) cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all var(--transition-speed) cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all var(--transition-speed) cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-zoom { opacity: 0; transform: scale(0.8); transition: all var(--transition-speed) cubic-bezier(0.5, 0, 0, 1); }
+
+        .reveal.active, .reveal-left.active, .reveal-right.active, .reveal-zoom.active {
+            opacity: 1; transform: translate(0) scale(1);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+        .delay-600 { transition-delay: 0.6s; }
+        .delay-700 { transition-delay: 0.7s; }
+        .delay-800 { transition-delay: 0.8s; }
+
+        /* --- SECTIONS --- */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.2rem; margin-bottom: 10px; position: relative; display: inline-block; }
+        .section-title h2::after {
+            content: ''; display: block; width: 0; height: 4px; background-color: var(--primary-color);
+            margin: 10px auto 0; border-radius: 2px; transition: width 1s ease;
+        }
+        .section-title.active h2::after { width: 60px; }
+
+        .about-card {
+            background: var(--bg-white); padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center; max-width: 800px; margin: 0 auto;
+        }
+        .about-card p { color: var(--text-light); font-size: 1.1rem; }
+        
+        .birth-date {
+            display: inline-block; margin-bottom: 20px; padding: 8px 20px;
+            background: var(--primary-light); color: var(--primary-dark);
+            font-weight: 600; border-radius: 50px;
+        }
+
+        /* --- TIMELINE --- */
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before {
+            content: ''; position: absolute; left: 50%; width: 2px; height: 100%;
+            background: #D1D5DB; transform: translateX(-50%); z-index: 0;
+        }
+        .timeline-item { margin-bottom: 50px; position: relative; width: 50%; }
+        .timeline-item:nth-child(odd) { left: 0; padding-right: 40px; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; padding-left: 40px; }
+        
+        .timeline-dot {
+            position: absolute; width: 20px; height: 20px; background: var(--primary-color);
+            border-radius: 50%; top: 0; border: 4px solid white;
+            box-shadow: 0 0 0 2px var(--primary-color); z-index: 1;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+
+        .timeline-content {
+            background: var(--bg-white); padding: 25px; border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .timeline-content:hover { transform: translateY(-5px); }
+        .timeline-date { font-size: 0.9rem; font-weight: 600; color: var(--primary-color); margin-bottom: 5px; display: block; }
+        .timeline-school { font-size: 1.15rem; font-weight: 700; margin-bottom: 5px; }
+        .timeline-major { font-size: 0.95rem; color: var(--text-light); }
+
+        /* --- CARDS --- */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background: var(--bg-white); border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 30px; transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid var(--primary-color); display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+        .card-icon { font-size: 2rem; color: #14B8A6; margin-right: 15px; }
+        .card-title-group { flex: 1; }
+        .card-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 5px; }
+        .card-subtitle { font-size: 0.9rem; color: var(--primary-color); font-weight: 600; }
+        .card-date { font-size: 0.85rem; color: var(--text-light); display: block; margin-bottom: 15px; font-style: italic; }
+        .card-body { color: var(--text-light); font-size: 0.95rem; flex-grow: 1; }
+        .card-body ul { list-style-type: disc; margin-left: 20px; }
+
+        .achievement-badge {
+            background: #FEF3C7; color: #D97706; padding: 5px 10px;
+            border-radius: 4px; font-size: 0.8rem; font-weight: 700;
+            display: inline-block; margin-bottom: 10px;
+        }
+
+        /* --- SKILLS --- */
+        .skills-wrapper { background: var(--bg-white); padding: 40px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .skill-category { margin-bottom: 30px; }
+        .skill-category h3 { font-size: 1.2rem; margin-bottom: 15px; border-bottom: 2px solid var(--secondary-color); padding-bottom: 5px; display: inline-block; }
+        .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .tag {
+            background: var(--secondary-color); color: #0F766E; padding: 8px 16px;
+            border-radius: 50px; font-weight: 500; font-size: 0.9rem;
+            transform: scale(0); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .tag.pop { transform: scale(1); }
+
+        footer { background-color: #111827; color: white; text-align: center; padding: 40px 0; margin-top: 80px; }
+        .footer-content p { color: #9CA3AF; font-size: 0.9rem; margin-top: 10px; }
+        .social-links { margin-top: 20px; display: flex; justify-content: center; gap: 20px; }
+        .social-links a { color: white; font-size: 1.2rem; transition: color 0.3s; }
+        .social-links a:hover { color: var(--primary-color); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .hero-content { flex-direction: column-reverse; text-align: center; }
+            .hero-image { margin-bottom: 30px; }
+            .hero-image img { width: 250px; height: 250px; }
+            .hero h1 { font-size: 2.5rem; }
+            
+            .timeline::before { left: 20px; }
+            .timeline-item { width: 100%; padding-left: 50px; padding-right: 0; text-align: left; }
+            .timeline-item:nth-child(odd), .timeline-item:nth-child(even) { left: 0; text-align: left; padding-left: 50px; }
+            .timeline-item:nth-child(odd) .timeline-dot, .timeline-item:nth-child(even) .timeline-dot { left: 10px; right: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasi -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Teddy<span style="color:var(--text-dark);">Bio</span>.</a>
+            <div class="nav-links">
+                <a href="#about">Tentang</a>
+                <a href="#education">Pendidikan</a>
+                <a href="#experience">Organisasi</a>
+                <a href="#achievements">Penghargaan</a>
+                <a href="#skills">Keahlian</a>
+            </div>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text reveal-left">
+                <span class="hero-subtitle">Mahasiswa Biologi</span>
+                <h1>Teddy Indra<br>Prasetya</h1>
+                <p style="color: rgba(255,255,255,0.8); max-width: 500px; margin-bottom: 20px;">
+                    Penuh semangat, berdedikasi, dan siap tumbuh. Berkontribusi melalui kolaborasi solid dan pemikiran kreatif.
+                </p>
+                <!-- Email dan Telepon Dihapus sesuai permintaan -->
+                <a href="https://wa.me/6285895676458" class="btn-cta">Hubungi Saya</a>
+            </div>
+            <div class="hero-image reveal-zoom">
+                <img src="https://sindig.unesa.ac.id/fotomhs/200/24030244132.jpg" alt="Foto Profil Teddy">
+            </div>
+        </div>
+    </header>
+
+    <!-- Tentang Saya -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Tentang Saya</h2>
+            </div>
+            <div class="about-card reveal">
+                <!-- Tanggal Lahir Ditambahkan -->
+                <div class="birth-date">
+                    <i class="fas fa-birthday-cake"></i> 01 Desember 2004
+                </div>
+                <p>
+                    Saya merupakan seorang yang penuh semangat dan berpengalaman pada bidang ini. Saya percaya bahwa setiap tantangan adalah peluang untuk tumbuh, dan komitmen saya terhadap keunggulan selalu mendorong saya untuk mencapai hasil yang lebih baik. Saya dikenal sebagai seorang yang pendiam namun percaya bahwa kolaborasi yang solid dan pemikiran kreatif adalah kunci untuk mencapai keberhasilan dalam jangka panjang. Saya selalu bersemangat untuk terus belajar dan mengikuti perkembangan terbaru dalam bidang ini.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section id="education" style="background-color: #fff;">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Pendidikan</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2024 - Sekarang</span>
+                        <h3 class="timeline-school">Universitas Negeri Surabaya (UNESA)</h3>
+                        <p class="timeline-major">S1 Biologi, Fakultas MIPA</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2020 - 2023</span>
+                        <h3 class="timeline-school">SMA Negeri 1 Krian</h3>
+                        <p class="timeline-major">Jurusan MIPA</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2017 - 2020</span>
+                        <h3 class="timeline-school">SMPN 1 Krian</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pengalaman Organisasi (Urut Terbaru -> Terlama) -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Pengalaman Organisasi</h2>
+            </div>
+            <div class="grid-container">
+                <!-- 1. HMP Biologi (Terbaru) -->
+                <article class="card reveal delay-100">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">HMP Biologi "Nanas Merah"</h3>
+                            <span class="card-subtitle">Staff</span>
+                        </div>
+                        <i class="fas fa-dna card-icon"></i>
+                    </div>
+                    <span class="card-date">2024 - Sekarang</span>
+                    <div class="card-body">
+                        <p>Menjabat sebagai staff Himpunan Mahasiswa Pendidikan Biologi.</p>
+                        <br>
+                        <strong>Tanggung Jawab:</strong>
+                        <ul>
+                            <li>Menjadi koordinator acara Biology Festival.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 2. Volunteer AUG -->
+                <article class="card reveal delay-200">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">Asean University Games</h3>
+                            <span class="card-subtitle">Event Volunteer</span>
+                        </div>
+                        <i class="fas fa-hand-holding-heart card-icon"></i>
+                    </div>
+                    <span class="card-date">Juni 2024</span>
+                    <div class="card-body">
+                        <p>Menjadi volunteer dalam event olahraga mahasiswa se Asia Tenggara ke-21 di Universitas Negeri Surabaya.</p>
+                    </div>
+                </article>
+
+                <!-- 3. HIMA Ikor -->
+                <article class="card reveal delay-300">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">HIMA Ilmu Keolahragaan</h3>
+                            <span class="card-subtitle">Staff Divisi Kerohanian</span>
+                        </div>
+                        <i class="fas fa-users card-icon"></i>
+                    </div>
+                    <span class="card-date">2023 - 2024</span>
+                    <div class="card-body">
+                        <p>Menjabat sebagai anggota staff divisi Kerohanian HIMA Ikor UNESA.</p>
+                        <br>
+                        <ul>
+                            <li>Menjadi Ketua Pelaksana program kerja PESILAT.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 4. UKM Badminton -->
+                <article class="card reveal delay-400">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">UKM Badminton UNESA</h3>
+                            <span class="card-subtitle">Anggota Aktif</span>
+                        </div>
+                        <i class="fas fa-shuttlecock card-icon"></i>
+                    </div>
+                    <span class="card-date">2023 - 2024</span>
+                    <div class="card-body">
+                        <ul>
+                            <li>Aktif dalam Unit Kegiatan Mahasiswa Badminton.</li>
+                            <li>Mengikuti seleksi UNAIR Open 2023.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- 5. Paskibra (Terlama) -->
+                <article class="card reveal delay-500">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">Paskibra SMPN 1 Krian</h3>
+                            <span class="card-subtitle">Anggota</span>
+                        </div>
+                        <i class="fas fa-flag card-icon"></i>
+                    </div>
+                    <span class="card-date">2018 - 2019</span>
+                    <div class="card-body">
+                        <ul>
+                            <li>Aktif mengikuti ekstrakurikuler Paskibra.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sertifikat & Penghargaan (Urut Terbaru -> Terlama) -->
+    <section id="achievements" style="background-color: #fff;">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Sertifikat & Penghargaan</h2>
+            </div>
+            <div class="grid-container">
+                
+                <!-- 1. Pelatihan Legislatif (Terbaru) -->
+                <article class="card reveal delay-100">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">Pelatihan Legislatif</h3>
+                            <span class="card-subtitle">Sertifikat Kehadiran</span>
+                        </div>
+                        <i class="fas fa-landmark card-icon"></i>
+                    </div>
+                    <span class="card-date">2025</span>
+                    <div class="card-body">
+                        <p>Pelatihan legislatif yang diselenggarakan oleh DPM Fakultas Psikologi UNESA.</p>
+                    </div>
+                </article>
+
+                <!-- 2. Ecopreneur -->
+                <article class="card reveal delay-200" style="border-top-color: #F59E0B;">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <span class="achievement-badge">Juara 1</span>
+                            <h3 class="card-title">Ecopreneur Project</h3>
+                        </div>
+                        <i class="fas fa-trophy card-icon" style="color: #F59E0B;"></i>
+                    </div>
+                    <span class="card-date">Desember 2024</span>
+                    <div class="card-body"><p>Peraih tempat pertama dalam Ecopreneur Project Festival (4Th GAYATAMA).</p></div>
+                </article>
+
+                <!-- 3. LKMM-TM -->
+                <article class="card reveal delay-300">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">LKMM-TM</h3>
+                            <span class="card-subtitle">Fakultas Teknik UNESA</span>
+                        </div>
+                        <i class="fas fa-certificate card-icon"></i>
+                    </div>
+                    <span class="card-date">Oktober 2024</span>
+                    <div class="card-body"><p>Sebagai Peserta dan memperoleh penghargaan kelompok terbaik.</p></div>
+                </article>
+
+                <!-- 4. AWS Cloud Computing 101 -->
+                <article class="card reveal delay-400">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">AWS Cloud Computing 101</h3>
+                            <span class="card-subtitle">Amazon Web Services</span>
+                        </div>
+                        <i class="fas fa-cloud card-icon" style="color: #FF9900;"></i>
+                    </div>
+                    <span class="card-date">2024</span>
+                    <div class="card-body">
+                        <p>Sertifikat kelulusan kursus dasar komputasi awan (Cloud Computing) yang diselenggarakan oleh Amazon Web Services.</p>
+                    </div>
+                </article>
+
+                <!-- 5. AWS Web App Dev Builder -->
+                <article class="card reveal delay-500">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">AWS Web App Dev Builder</h3>
+                            <span class="card-subtitle">Amazon Web Services</span>
+                        </div>
+                        <i class="fas fa-code card-icon" style="color: #FF9900;"></i>
+                    </div>
+                    <span class="card-date">2024</span>
+                    <div class="card-body">
+                        <p>Sertifikat pelatihan pembangunan aplikasi web berbasis arsitektur cloud oleh Amazon Web Services.</p>
+                    </div>
+                </article>
+
+                <!-- 6. Workshop Volunteer AUG -->
+                <article class="card reveal delay-600">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">Workshop Volunteer</h3>
+                            <span class="card-subtitle">Asean University Games</span>
+                        </div>
+                        <i class="fas fa-clipboard-check card-icon"></i>
+                    </div>
+                    <span class="card-date">Juni 2024</span>
+                    <div class="card-body"><p>Sertifikat pelatihan sebagai Participant or Volunteer.</p></div>
+                </article>
+
+                <!-- 7. Guest Lecture Tranmere Rovers -->
+                <article class="card reveal delay-700">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">Guest Lecture</h3>
+                            <span class="card-subtitle">Tranmere Rovers FC x FIKK UNESA</span>
+                        </div>
+                        <i class="fas fa-microphone-alt card-icon"></i>
+                    </div>
+                    <span class="card-date">2023</span>
+                    <div class="card-body"><p>Sertifikat sebagai participant of guest lecture ft. Tranmere Rovers.</p></div>
+                </article>
+
+                <!-- 8. Pelatihan Pengelasan (Terlama) -->
+                <article class="card reveal delay-800">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <h3 class="card-title">Pelatihan Pengelasan</h3>
+                            <span class="card-subtitle">Sertifikat Kehadiran</span>
+                        </div>
+                        <i class="fas fa-industry card-icon"></i>
+                    </div>
+                    <span class="card-date">2020</span>
+                    <div class="card-body">
+                        <p>Workshop pelatihan pengelasan yang diselenggarakan oleh Daikin Airconditioning Indonesia.</p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Keahlian -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Keahlian & Bahasa</h2>
+            </div>
+            <div class="skills-wrapper reveal">
+                
+                <!-- Row 1: Skills (2 Columns) -->
+                <div class="grid-container" style="grid-template-columns: 1fr 1fr; margin-bottom: 30px;">
+                    
+                    <!-- Kolom 1: Sains & Teknologi -->
+                    <div class="skill-category">
+                        <h3><i class="fas fa-microscope" style="margin-right:8px; color:var(--primary-color);"></i> Sains & Teknologi</h3>
+                        <div class="tags skill-pop-container">
+                            <span class="tag">Laboratory Skills</span>
+                            <span class="tag">Biochemistry</span>
+                            <span class="tag">Animal and Plant Systematics</span>
+                            <span class="tag">Web Builder</span>
+                            <span class="tag">Cloud Computing</span>
+                            <span class="tag">Microsoft Office</span>
+                            <span class="tag">Canva</span>
+                            <span class="tag">Visual Design</span>
+                            <span class="tag">Fotografi</span>
+                        </div>
+                    </div>
+
+                    <!-- Kolom 2: Analisis & Soft Skills -->
+                    <div class="skill-category">
+                        <h3><i class="fas fa-chart-line" style="margin-right:8px; color:var(--primary-color);"></i> Analisis & Soft Skills</h3>
+                        <div class="tags skill-pop-container">
+                            <span class="tag">Problem Solving</span>
+                            <span class="tag">Analytical Skill</span>
+                            <span class="tag">Problem Analysis</span>
+                            <span class="tag">Swimming Performance Analysis</span>
+                            <span class="tag">Athletics Performance Analysis</span>
+                            <span class="tag">Performance of Martial Arts Analysis</span>
+                            <span class="tag">Sport Nutrition</span>
+                            <span class="tag">Time Management</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Row 2: Languages (Full Width Center) -->
+                <div class="skill-category" style="text-align: center; border-bottom: none;">
+                    <h3>Bahasa yang Dikuasai</h3>
+                    <div class="tags skill-pop-container" style="justify-content: center;">
+                        <span class="tag">Indonesia</span>
+                        <span class="tag">Inggris</span>
+                        <span class="tag">Jawa</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h2>Teddy Indra Prasetya</h2>
+            <div class="social-links">
+                <a href="mailto:teddyindraprasetya@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://wa.me/6285895676458"><i class="fab fa-whatsapp"></i></a>
+                <!-- Link LinkedIn Diperbarui -->
+                <a href="https://www.linkedin.com/in/teddy-indra-prasetya-556a06304?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p>&copy; 2025 All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.15,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        
+                        const title = entry.target.querySelector('.section-title');
+                        if(title) title.classList.add('active');
+
+                        if (entry.target.classList.contains('skills-wrapper') || entry.target.querySelector('.skill-pop-container')) {
+                            const tags = entry.target.querySelectorAll('.tag');
+                            tags.forEach((tag, index) => {
+                                setTimeout(() => { tag.classList.add('pop'); }, index * 100);
+                            });
+                        }
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-zoom, .skills-wrapper');
+            animatedElements.forEach(el => observer.observe(el));
+
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+
+            menuToggle.addEventListener('click', () => {
+                if (navLinks.style.display === 'flex') {
+                    navLinks.style.display = 'none';
+                } else {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '60px';
+                    navLinks.style.left = '0';
+                    navLinks.style.width = '100%';
+                    navLinks.style.backgroundColor = 'white';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
